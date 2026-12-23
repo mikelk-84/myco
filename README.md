@@ -43,7 +43,7 @@ claude --plugin-dir myco/plugins        # loads every plugin, dependencies inclu
 
 ## Usage
 
-Each team is run by its lead, started as the session agent. The lead has to be the session agent rather than something you dispatch from another session, because it works in conversation with you.
+Each team is run by its lead, started as the session agent. The lead has to be the session agent rather than something you dispatch from another session, because it works in conversation with you. A lead that stays open re-reads its whole conversation on every turn, so at the end of a phase (engineering) or a round (design) it suggests starting a new session; the tickets and package files hold the state. It only suggests, and it keeps working until you decide.
 
 **The first time you start a lead in a project, it offers to set the project up** — `/init-design` for the design team (where design work lives and gets published, which systems it can reach, how prototypes are made), `/init-team` for the engineering team (tracker, merge policy, build and test commands, environments). Say yes; it runs in the same session and carries on when it's done. Either setup also runs `/init-knowledge` (below). The agents ship generic and rely on these profiles, so without them they'll ask rather than guess. Setup writes `.claude/team/design.md` or `.claude/team/project.md`, plus `.claude/team/knowledge.md` — commit them.
 

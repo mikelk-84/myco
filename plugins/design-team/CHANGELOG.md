@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0
+
+- **Change:** the product lead batches small changes between rounds. Wording fixes, corrections from engineering and small clarifications are collected and handled in one round and one docs PR; only a change that blocks a build in progress starts a round of its own. It sends only the specialists whose documents change what they specify. A change to authentication, permissions, consent, stored data or a trust boundary still goes to the `security-reviewer`, however small. This adds to 0.7.0's batching inside a round: before, each small decision that arrived on its own started its own round and PR.
+- **Change:** a new lead session at the end of a round or phase. Once the round is committed and no specialist is running, a product lead that is the session agent suggests that the human start a new session, after recording any point the human raised that no document holds as an open question. The new session starts as in *Resuming a package*. It only suggests: it doesn't end the session or wait for an answer, and a product lead dispatched as a subagent skips it. Reason: the package files hold the state, and an open lead session re-reads its whole history every turn.
+- Signal to watch: the number of rounds and docs PRs per package, and the cost of a product-lead session per round in `/cost-report`. The saving has not been measured yet.
+
 ## 0.7.0
 
 - **Change:** one owner per fact. Every agent carries a shared `single-source` block: a decision's text lives only in the PRD's decision log, a control's full text only in the security review, external facts only in a new `facts.md`, and other documents cite the ID or link. Design documents leave out what the code and git record: line numbers, regex and code bodies, test names, current version values, per-commit verification notes. On one package (5 documents, 93 decisions, 480 KB), only 3 of 73 design-team runs wrote a document; 45 copied a decision into another document ("Cascade D-56..D-69 into security review", "Fix one phrase in architecture SC-5") and 17 were audits, nine of them called "closing" or "final". The product-lead's step 6 told it to send every decision verbatim into every section it touches, while the tech-designer was told "trace, don't restate"; the product-lead now cascades by reference.
